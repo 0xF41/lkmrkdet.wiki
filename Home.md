@@ -25,12 +25,12 @@ module-check miss, while the complete positive client scan also returns 1.
 
 Check | Observation | Important exclusions
 -- | -- | --
-modules | LIVE module list versus typed module kobjects; records executable text ownership | Built-ins and transitional objects excluded. Removing both registrations can evade it.
-filesystem | iterate_shared (or older iterate) for /, /proc, /sys; selected named targets and text owners | Caller mount namespace only; No full VFS walk or enumeration of all mount points. Registered module ownership alone is not benignness.
-network | Open /proc/net/{tcp,tcp6,udp,udp6} and inspect their actual seq_file show callbacks | No socket inventory, packet scan, netlink/sock_diag or hidden-port scan.
-syscalls | Selected native table entries AND independently resolved native handler entries | Not every syscall, no compat ABI, no complete dispatch/code-integrity attestation. Distro backports matter.
-processes | for_each_process leaders versus bracketing numeric proc enumeration; Direct start-time identity, or a later matching kernel birth-identity snapshot when direct lookup is absent | Initial PID namespace only. Exit/reuse/failed revalidation remain incomplete. Both snapshots share kernel trust; Task-list DKOM and thread-only hiding not covered.
-ftrace | Client reads existing tracefs enabled_functions around the scan; Identifies selected IPMODIFY registrations and correlates single-callback entry CALL destinations | Same-kernel reporting; Selected functions only. No internal ftrace-list walk, trace enabling or mounts. Missing/changed/unknown output is explicit incompleteness.
+**modules** | LIVE module list versus typed module kobjects; records executable text ownership | Built-ins and transitional objects excluded. Removing both registrations can evade it.
+**filesystem** | iterate_shared (or older iterate) for `/`, `/proc`, `/sys`; selected named targets and text **owners** | Caller mount namespace only; No full VFS walk or enumeration of all mount points. Registered module ownership alone is not benignness.
+**network** | Open `/proc/net/{tcp,tcp6,udp,udp6}` and inspect their actual `seq_file` show callbacks | No socket inventory, packet scan, `netlink`/`sock_diag` or hidden-port scan.
+**syscalls** | Selected native table entries AND independently resolved native handler entries | Not every syscall, no compat ABI, no complete dispatch/code-integrity attestation. Distro backports matter.
+**processes** | `for_each_process` leaders versus bracketing numeric proc enumeration; Direct start-time identity, or a later matching kernel birth-identity snapshot when direct lookup is absent | Initial PID namespace only. Exit/reuse/failed revalidation remain incomplete. Both snapshots share kernel trust; Task-list DKOM and thread-only hiding not covered.
+**ftrace** | Client reads existing `tracefs` enabled_functions around the scan; Identifies selected `IPMODIFY` registrations and correlates single-callback entry CALL destinations | Same-kernel reporting; Selected functions only. No internal `ftrace-list` walk, trace enabling or mounts. Missing/changed/unknown output is explicit incompleteness.
 
 **Selected syscalls**: `read`, `getdents64`, `kill`, `openat`, `init_module`,
 `finit_module`, `delete_module`, `bpf`, and `getdents` where that ABI has it.
